@@ -1,0 +1,195 @@
+##Basic Setup##
+
+Sketchy uses the following stack:
+
+[Flask](http://flask.pocoo.org/) + [Gunicorn](http://gunicorn.org/) + [Nginx](http://nginx.org) + [Celery](http://www.celeryproject.org/) + [Redis](http://redis.io/) + [PhantomJS](http://phantomjs.org/)
+
+###Grab the Repo###
+
+    git clone https://github.com/sbehrens/sketchy.git
+
+###Setup a Virtual Environment###
+
+    pip install virtualenv
+    cd sketchy/
+    virtualenv sketchenv
+    source sketchenv/bin/activate
+    
+###Install PhantomJS###
+
+*On OSX with Brew*
+
+    brew update && brew install phantomjs
+
+*On Ubuntu*
+
+    cd /usr/local/share
+    wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.7-linux-x86_64.tar.bz2
+    tar xjf phantomjs-1.9.7-linux-x86_64.tar.bz2
+    sudo ln -s /usr/local/share/phantomjs-1.9.7-linux-x86_64/bin/phantomjs /usr/local/bin/phantomjs
+
+###Install Redis###
+
+*On OSX*
+
+    brew install redis
+
+*On Ubuntu*
+
+    apt-get install redis-server
+
+
+###Start Redis###
+
+*On OSX*
+
+    redis-server /usr/local/etc/redis.conf
+
+*On Ubuntu*
+
+    redis-server /etc/redis/redis.conf
+
+###Install the Required Dependencies###
+
+    python setup.py install
+
+###Create the Database and Models###
+
+    python manage.py create_db
+
+###Start Celery###
+
+    cd /your/directory/sketchy
+    celery -A sketchy.celery worker
+
+###Run the Flask Application###
+
+    python manage.py runserver
+
+
+#Production Setup#
+The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.  
+
+## SSL Certificates
+
+For this guide, we will use a self-signed SSL certificate. 
+
+There are some great instructions for generating a certificate on the Ubuntu website:
+
+[Ubuntu - Create a Self Signed SSL Certificate](https://help.ubuntu.com/12.04/serverguide/certificates-and-security.html)
+
+The last commands you need to run from that tutorial are in the “Installing the Certificate” section:
+
+```bash
+sudo cp server.crt /etc/ssl/certs
+sudo cp server.key /etc/ssl/private
+```
+
+Once you have finished the instructions at the link above, and these two files are in your /etc/ssl/certs and /etc/ssl/private, you are ready to move on in this guide.
+
+## Nginx
+Sketchy uses Gunicorn to serve up content on its internal 127.0.0.1 address. Nginx listens on 0.0.0.0 and proxies connections to Gunicorn for processing.
+
+### Install Nginx
+
+`sudo apt-get install nginx`
+
+### Create Log Files
+
+```bash
+sudo mkdir -p /var/log/nginx/
+sudo touch /var/log/nginx/access.log
+sudo touch /var/log/nginx/error.log
+```
+### sketchy.conf
+Save the config file below to:
+
+`/etc/nginx/sites-available/sketchy.conf`
+```Nginx
+    server {
+        listen      0.0.0.0:443 ssl;
+        ssl_certificate /etc/ssl/certs/server.crt;
+        ssl_certificate_key /etc/ssl/private/server.key;
+        access_log  /var/log/nginx/access.log;
+        error_log   /var/log/nginx/error.log;
+
+        root /apps/sketchy;
+
+        location / {
+            proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy_redirect off;
+            proxy_pass http://127.0.0.1:8000;
+            proxy_connect_timeout 30;
+            proxy_read_timeout 40;
+        }
+    }
+```
+
+Symlink the sites-available file to the sites-enabled folder:
+
+`sudo ln -s /etc/nginx/sites-available/sketchy.conf /etc/nginx/sites-enabled/sketchy.conf`
+
+Delete the default configuration:
+
+`sudo rm /etc/nginx/sites-enabled/default`
+
+Restart nginx:
+
+`sudo service nginx restart`
+
+## Supervisor 
+
+### Install Supervisor
+`sudo pip install supervisor`
+
+### Supervisor Configuration
+You will need to change the user and directory settings for each program defined in the `supervisor.conf` file according to your environment.  
+
+```
+[unix_http_server]
+file=/tmp/supervisor.sock
+chmod=0700
+
+[supervisord]
+logfile = /var/log/supervisord.log
+logfile_maxbytes = 50MB
+logfile_backups=10
+loglevel = info
+pidfile = /tmp/supervisord.pid
+nodaemon = False
+minfds = 1024
+minprocs = 200
+umask = 022
+identifier = supervisor
+directory = /tmp
+nocleanup = true
+childlogdir = /tmp
+
+[program:redis]
+command=redis-server /usr/local/etc/redis.conf
+
+[program:celeryd]
+command=/usr/local/bin/celery worker -A sketchy.celery
+directory=/Users/sbehrens/dev/stash/sketchy
+user=sbehrens
+autostart=true
+autorestart=true
+startsecs=10
+stopwaitsecs=600
+
+[program:gunicorn]
+command=/usr/bin/python /usr/local/bin/gunicorn sketchy:app -b 0.0.0.0:8000
+directory=/Users/sbehrens/dev/stash/sketchy
+user=sbehrens
+autostart=true
+autorestart=true
+redirect_stderr=true
+```
+
+You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
+
+    cd /path/to/sketchy/supervisor
+    sudo supervisord -c supervisord.conf
+
+Supervisor will start three jobs and make sure they are running. The first job is Redis, which will act as the broker for Celery.  The second job is the Celery task management system.  The third job is Gunicorn.  

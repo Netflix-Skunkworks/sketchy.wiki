@@ -1,0 +1,103 @@
+The following configuration options are set in the root of Sketchy.
+
+`config-default.py` is the default configuration used by Sketchy.
+
+`config-test.py` is the configuration file used for the nose tests (located in `tests.py`).  
+
+
+## Default Configuration File
+```python
+import os
+
+_basedir = os.path.abspath(os.path.dirname(__file__))
+
+# Turn on Flask debugging
+DEBUG = True
+
+# Database setup
+SQLALCHEMY_DATABASE_URI = 'mysql://sketchy:my_secret_password@sketchydb.blah12345.us-east-1.rds.amazonaws.com/sketchy'
+
+# Broker configuration information
+CELERY_BROKER_URL='redis://localhost:6379'
+CELERY_RESULT_BACKEND='redis://localhost:6379'
+
+# Local Screenshot storage
+LOCAL_STORAGE_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'files')
+
+# Maximum number of Celery task retries on failure
+MAX_RETRIES = 1
+
+# Seconds to sleep before retrying the task
+COOLDOWN = 5
+
+# Path to Phanotom JS
+PHANTOMJS = '/usr/local/bin/phantomjs'
+
+# S3 Specific configuration
+# This will store your sketches, scrapes, and html in an S3 bucket
+USE_S3 = False
+S3_BUCKET_PREFIX = 'mybucket.s3.somewhere.test'
+S3_LINK_EXPIRATION = 6000000
+
+# Token Auth Setup
+REQUIRE_AUTH = False
+AUTH_TOKEN = 'bah_this-is-Secret!!23'
+
+# Log file configuration (currently only logs errors)
+SKETCHY_LOG_FILE = "sketchy.log"
+CELERY_LOG_FILE = "celery.log"
+```
+
+## Database Setup
+Celery uses SQLAlchmey for object relational mapping.  The Database URI is set in the following directive in `config-default.py`:
+```python
+    # Database setup
+    SQLALCHEMY_DATABASE_URI = 'sqlite:////tmp/sketchy.db'
+```
+The `config-default.py` file is currently set to use SQLite as the DBMS.  I suggest you use a more robust database management system, such as MySQL.  
+
+An example MySQL string for Amazon RDS may look like the following:
+```python
+    # Database setup
+    SQLALCHEMY_DATABASE_URI = 'mysql://sketchydb:super_password@sketchy.blahblah.us-west-1.rds.amazonaws.com:3306/sketchy'
+```
+
+## Broker Configuration
+Celery needs a broker to be configured.  You need to specify the broker URL as well as the broker backend (which stores results for specific tasks run by Celery).  The following example leverages Redis as a broker and backend:
+
+```python
+# Broker configuration information, currently only supporting Redis
+CELERY_BROKER_URL='redis://localhost:6379'
+CELERY_RESULT_BACKEND='redis://localhost:6379'
+```
+Alternatively, you can use another broker such as ActiveMQ.  
+
+## Celery Configuration
+You can configure the number of retries Celery will execute when a task fails using the `MAX_RETRIES` settings.  You can also specify how long to wait between retries with the `COOLDOWN` setting.  Some example configuration options for Celery are below:
+```python
+# Maximum number of Celery task retries on failure
+MAX_RETRIES = 1
+# Seconds to sleep before retrying the task
+COOLDOWN = 5
+```
+## S3 Configuration
+S3 can be configured to store captures.  You simply need to specify a bucket as well as a link expiration for the links that are generated.  The following is an example configuration for S3:
+```python
+USE_S3 = True
+S3_BUCKET_PREFIX = 'foobar.stuff.test'
+S3_LINK_EXPIRATION = 6000000
+```
+
+Note: Celery needs to have AWS session keys exported for this to work.  This should automatically be setup if deploying on an AWS instance.  
+
+
+## Token Auth Setup
+Token authentication can be configured optionally for all API requests.  If `REQUIRE_AUTH` is set to True, all requests to Sketchy will require the token header specified. 
+
+```python
+# Token Auth Setup
+REQUIRE_AUTH = False
+AUTH_TOKEN = 'your_token_here_and_what_not'
+```
+
+The header you need to send is `Token`.  More information can be found in [API Authentication](https://github.com/sbehrens/sketchy/wiki/API#api-authentication)
