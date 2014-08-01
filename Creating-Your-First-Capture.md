@@ -1,6 +1,6 @@
 Now that you have Sketchy installed, let's go ahead and retrieve a sketch!
 
-We will use [Eager Mode](https://github.com/sbehrens/sketchy/wiki/Eager-Mode) to retrieve a sketch.  Eager mode blocks, so we don't need to do anything special with regards to implementing a client for the API. 
+We will use [Eager Mode](https://github.com/netflix/sketchy/wiki/Eager-Mode) to retrieve a sketch.  Eager mode blocks, so we don't need to do anything special with regards to implementing a client for the API. 
 
 ### Create a Sketch
 
@@ -21,4 +21,4 @@ PhantomJS is called to retrieve a scrape of google.com, which contains all text 
 PhantomJS is called to retrieve the rendered html file from the url provided.  
 
 ### What now?
-Now that you have created some captures, take a look at Sketchy's [Configuration](https://github.com/sbehrens/sketchy/wiki/Configuration) and [API Documentation](https://github.com/sbehrens/sketchy/wiki/API) to leverage all the powerful features of Sketchy! 
+Now that you have created some captures, take a look at Sketchy's [Configuration](https://github.com/netflix/sketchy/wiki/Configuration) and [API Documentation](https://github.com/netflix/sketchy/wiki/API) to leverage all the powerful features of Sketchy! 
