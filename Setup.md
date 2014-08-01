@@ -141,7 +141,7 @@ Restart nginx:
 ## Supervisor 
 
 ### Install Supervisor
-`sudo pip install supervisor`
+`pip install supervisor`
 
 ### Supervisor Configuration
 You will need to change the user and directory settings for each program defined in the `supervisor.ini` file according to your environment.  
@@ -149,7 +149,12 @@ You will need to change the user and directory settings for each program defined
 You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
 
     cd /path/to/sketchy/supervisor
-    sudo supervisord -c supervisord.ini
+    sudo -E supervisord -c supervisord.ini
+
+Here are the values you will need to change:
+
+XXXXXXXXX
+
 
 An example config is below:  
 
@@ -174,11 +179,11 @@ nocleanup = true
 childlogdir = /tmp
 
 [program:redis]
-command=redis-server /usr/local/etc/redis.conf
+command=redis-server
 
 [program:celeryd]
-command=/usr/local/bin/celery worker -A sketchy.celery
-directory=/Users/sbehrens/dev/stash/sketchy
+command=/home/sbehrens/sketchyenv/bin/celery worker -A sketchy.celery
+directory=/Users/sbehrens/sketchy
 user=sbehrens
 autostart=true
 autorestart=true
@@ -186,8 +191,8 @@ startsecs=10
 stopwaitsecs=600
 
 [program:gunicorn]
-command=/usr/bin/python /usr/local/bin/gunicorn sketchy:app -b 0.0.0.0:8000
-directory=/Users/sbehrens/dev/stash/sketchy
+command=/home/sbehrens/sketchyenv/bin/gunicorn sketchy:app -b 0.0.0.0:8000
+directory=/Users/sbehrens/sketchy
 user=sbehrens
 autostart=true
 autorestart=true
