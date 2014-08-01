@@ -6,7 +6,7 @@ Sketchy uses the following stack:
 
 ###Grab the Repo###
 
-    git clone https://github.com/sbehrens/sketchy.git
+    git clone https://github.com/Netflix/Sketchy.git
 
 ###Setup a Virtual Environment###
 
