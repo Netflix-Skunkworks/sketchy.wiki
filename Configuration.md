@@ -100,4 +100,4 @@ REQUIRE_AUTH = False
 AUTH_TOKEN = 'your_token_here_and_what_not'
 ```
 
-The header you need to send is `Token`.  More information can be found in [API Authentication](https://github.com/sbehrens/sketchy/wiki/API#api-authentication)
+The header you need to send is `Token`.  More information can be found in [API Authentication](https://github.com/netflix/sketchy/wiki/API#api-authentication)
