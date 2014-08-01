@@ -69,8 +69,7 @@ Sketchy uses the following stack:
 
 ###Run the Flask Application###
 
-    python manage.py runserver
-
+    python manage.py runserver --host 127.0.0.1 --port 8008
 
 #Production Setup#
 The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.  
