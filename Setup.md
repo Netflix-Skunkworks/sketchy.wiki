@@ -4,6 +4,12 @@ Sketchy uses the following stack:
 
 [Flask](http://flask.pocoo.org/) + [Gunicorn](http://gunicorn.org/) + [Nginx](http://nginx.org) + [Celery](http://www.celeryproject.org/) + [Redis](http://redis.io/) + [PhantomJS](http://phantomjs.org/)
 
+###Install Dependencies###
+
+*On Ubuntu*
+
+    sudo apt-get install libmysqlclient-dev libxslt-dev libxml2-dev
+
 ###Install PhantomJS###
 
 *On OSX with Brew*
