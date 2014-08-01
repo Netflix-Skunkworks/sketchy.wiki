@@ -4,17 +4,6 @@ Sketchy uses the following stack:
 
 [Flask](http://flask.pocoo.org/) + [Gunicorn](http://gunicorn.org/) + [Nginx](http://nginx.org) + [Celery](http://www.celeryproject.org/) + [Redis](http://redis.io/) + [PhantomJS](http://phantomjs.org/)
 
-###Grab the Repo###
-
-    git clone https://github.com/Netflix/Sketchy.git
-
-###Setup a Virtual Environment###
-
-    pip install virtualenv
-    cd sketchy/
-    virtualenv sketchenv
-    source sketchenv/bin/activate
-    
 ###Install PhantomJS###
 
 *On OSX with Brew*
@@ -36,9 +25,23 @@ Sketchy uses the following stack:
 
 *On Ubuntu*
 
-    apt-get install redis-server
+    sudo apt-get install redis-server
 
+###Grab the Repo###
 
+    git clone https://github.com/Netflix/Sketchy.git
+
+###Setup a Virtual Environment###
+
+    pip install virtualenv
+    cd sketchy/
+    virtualenv sketchenv
+    source sketchenv/bin/activate
+
+###Install the Required Dependencies###
+
+    python setup.py install
+    
 ###Start Redis###
 
 *On OSX*
@@ -48,10 +51,6 @@ Sketchy uses the following stack:
 *On Ubuntu*
 
     redis-server /etc/redis/redis.conf
-
-###Install the Required Dependencies###
-
-    python setup.py install
 
 ###Create the Database and Models###
 
@@ -140,21 +139,13 @@ Restart nginx:
 
 ## Supervisor 
 
-### Install Supervisor
-`pip install supervisor`
-
 ### Supervisor Configuration
 You will need to change the user and directory settings for each program defined in the `supervisor.ini` file according to your environment.  
 
 You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
 
     cd /path/to/sketchy/supervisor
-    sudo -E supervisord -c supervisord.ini
-
-Here are the values you will need to change:
-
-XXXXXXXXX
-
+    sudo supervisord -c supervisord.ini
 
 An example config is below:  
 
@@ -179,11 +170,11 @@ nocleanup = true
 childlogdir = /tmp
 
 [program:redis]
-command=redis-server
+command=redis-server /usr/local/etc/redis.conf
 
 [program:celeryd]
-command=/home/sbehrens/sketchyenv/bin/celery worker -A sketchy.celery
-directory=/Users/sbehrens/sketchy
+command=/usr/local/bin/celery worker -A sketchy.celery
+directory=/Users/sbehrens/dev/stash/sketchy
 user=sbehrens
 autostart=true
 autorestart=true
@@ -191,8 +182,8 @@ startsecs=10
 stopwaitsecs=600
 
 [program:gunicorn]
-command=/home/sbehrens/sketchyenv/bin/gunicorn sketchy:app -b 0.0.0.0:8000
-directory=/Users/sbehrens/sketchy
+command=/usr/bin/python /usr/local/bin/gunicorn sketchy:app -b 0.0.0.0:8000
+directory=/Users/sbehrens/dev/stash/sketchy
 user=sbehrens
 autostart=true
 autorestart=true
