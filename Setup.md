@@ -144,7 +144,14 @@ Restart nginx:
 `sudo pip install supervisor`
 
 ### Supervisor Configuration
-You will need to change the user and directory settings for each program defined in the `supervisor.conf` file according to your environment.  
+You will need to change the user and directory settings for each program defined in the `supervisor.ini` file according to your environment.  
+
+You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
+
+    cd /path/to/sketchy/supervisor
+    sudo supervisord -c supervisord.init
+
+An example config is below:  
 
 ```
 [unix_http_server]
@@ -186,10 +193,5 @@ autostart=true
 autorestart=true
 redirect_stderr=true
 ```
-
-You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
-
-    cd /path/to/sketchy/supervisor
-    sudo supervisord -c supervisord.conf
 
 Supervisor will start three jobs and make sure they are running. The first job is Redis, which will act as the broker for Celery.  The second job is the Celery task management system.  The third job is Gunicorn.  
