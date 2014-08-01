@@ -149,7 +149,7 @@ You will need to change the user and directory settings for each program defined
 You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
 
     cd /path/to/sketchy/supervisor
-    sudo supervisord -c supervisord.init
+    sudo supervisord -c supervisord.ini
 
 An example config is below:  
 
