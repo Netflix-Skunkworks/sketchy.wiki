@@ -6,4 +6,4 @@ Screenshots (sketches), text scrapes, and html files can either be stored locall
 
 Sketchy can also perform callbacks if required.  
 
-A [Capture](https://github.com/sbehrens/sketchy/wiki/Models) model contains all of the information associated with taking screenshots, scraping text, and storing html files from a provided URL.  
+A [Capture](https://github.com/netflix/sketchy/wiki/Models) model contains all of the information associated with taking screenshots, scraping text, and storing html files from a provided URL.  
