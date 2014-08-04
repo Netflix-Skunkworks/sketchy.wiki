@@ -1,7 +1,9 @@
 * [[Home]]
 * [[Setup]]
-  * [[Basic Setup|Setup#basic-setup]]
-  * [[Production Setup|Setup#production-setup]]
+  * [[Scripted Setup|Setup#scripted-setup]]
+  * [[Manual Setup|Setup#manual-setup]]
+  * [[Test Startup|Setup#test-startup]]
+  * [[Production Startup|Setup#production-startup]]
 * [Creating Your First Capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture)
 * [Configuration](https://github.com/Netflix/Sketchy/wiki/Configuration)
   * [[Database Setup|Configuration#database-setup]]
