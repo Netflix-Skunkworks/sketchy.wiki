@@ -16,7 +16,7 @@ Run setup Script:
 
 ```
 cd Sketchy/
-bash sketchy_setup.sh
+bash ubuntu_install.sh
 ```
 
 ##Manual Setup##
