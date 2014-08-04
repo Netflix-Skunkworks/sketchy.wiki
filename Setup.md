@@ -76,6 +76,13 @@ If you do not want to perform an automatic setup, you can use the following step
 ##Test Startup##
 If you are just testing out Sketchy, use the following to startup the environment via command line.  
 
+###Source Virtual Environment###
+
+```
+cd sketchy/
+source sketchenv/bin/activate
+```
+
 ###Start Redis###
 
 *On OSX*
