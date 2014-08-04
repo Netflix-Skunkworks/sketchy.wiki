@@ -1,10 +1,26 @@
-##Basic Setup##
-
-Sketchy uses the following stack:
+Sketchy uses:
 
 [Flask](http://flask.pocoo.org/) + [Gunicorn](http://gunicorn.org/) + [Nginx](http://nginx.org) + [Celery](http://www.celeryproject.org/) + [Redis](http://redis.io/) + [PhantomJS](http://phantomjs.org/)
 
-You will need to have Python 2.7 to use Sketchy.  
+You will need to have Python 2.7, pip, and git to use Sketchy.  
+
+##Scripted Setup##
+
+The scripted setup is tailored for *Ubuntu* only.
+
+First clone Sketchy:
+
+`git clone git@github.com:Netflix/Sketchy.git`
+
+Run setup Script:
+
+```
+cd Sketchy/
+bash sketchy_setup.sh
+```
+
+##Manual Setup##
+If you do not want to perform an automatic setup, you can use the following steps:
 
 ###Install Dependencies###
 
