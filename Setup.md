@@ -3,11 +3,9 @@ Sketchy uses:
 [Flask](http://flask.pocoo.org/) + [Gunicorn](http://gunicorn.org/) + [Nginx](http://nginx.org) + [Celery](http://www.celeryproject.org/) + [Redis](http://redis.io/) + [PhantomJS](http://phantomjs.org/)
 
 ##Prerequisites##
-Python2.7
-
-Pip
-
-Git
+* Python2.7
+* pip
+* git
 
 ##Scripted Setup##
 
