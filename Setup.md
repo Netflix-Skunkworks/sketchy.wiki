@@ -50,6 +50,13 @@ You will need to have Python 2.7 to use Sketchy.
 
     python setup.py install
     
+###Create the Database and Models###
+
+    python manage.py create_db
+
+##Test Startup##
+If you are just testing out Sketchy, use the following to startup the environment via command line.  
+
 ###Start Redis###
 
 *On OSX*
@@ -59,10 +66,6 @@ You will need to have Python 2.7 to use Sketchy.
 *On Ubuntu*
 
     redis-server /etc/redis/redis.conf
-
-###Create the Database and Models###
-
-    python manage.py create_db
 
 ###Start Celery###
 
