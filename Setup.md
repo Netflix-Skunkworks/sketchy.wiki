@@ -169,7 +169,7 @@ Restart nginx:
 
 `sudo service nginx restart`
 
-## Supervisor 
+## Production Startup 
 
 ### Supervisor Configuration
 You will need to change the user and directory settings for each program defined in the `supervisor.ini` file according to your environment.  
