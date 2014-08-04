@@ -4,6 +4,8 @@ Sketchy uses the following stack:
 
 [Flask](http://flask.pocoo.org/) + [Gunicorn](http://gunicorn.org/) + [Nginx](http://nginx.org) + [Celery](http://www.celeryproject.org/) + [Redis](http://redis.io/) + [PhantomJS](http://phantomjs.org/)
 
+You will need to have Python 2.7 to use Sketchy.  
+
 ###Install Dependencies###
 
 *On Ubuntu*
@@ -39,7 +41,7 @@ Sketchy uses the following stack:
 
 ###Setup a Virtual Environment###
 
-    pip install virtualenv
+    sudo pip install virtualenv
     cd sketchy/
     virtualenv sketchenv
     source sketchenv/bin/activate
