@@ -108,7 +108,13 @@ sudo touch /var/log/nginx/access.log
 sudo touch /var/log/nginx/error.log
 ```
 ### sketchy.conf
-Save the config file below to:
+
+You will need to modify the following directive to the path where you have pulled sketchy in the example sketchy.conf file below:
+
+
+`root /apps/sketchy;`
+
+Next you can save the config file below to:
 
 `/etc/nginx/sites-available/sketchy.conf`
 ```Nginx
