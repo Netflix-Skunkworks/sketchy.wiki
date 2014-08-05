@@ -102,7 +102,7 @@ source sketchenv/bin/activate
 
     python manage.py runserver --host 0.0.0.0 --port 8008
 
-Now that Sketchy is running, give it a try by [creating your first capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-test-setup)
+Now that Sketchy is running, give it a try by [creating your first capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-test-setup).
 #Production Setup#
 After you have completed either the scripted setup or manual setup, you can configure Sketchy for a more production environment.
 
@@ -251,4 +251,4 @@ redirect_stderr=true
 
 Supervisor will start three jobs and make sure they are running. The first job is Redis, which will act as the broker for Celery.  The second job is the Celery task management system.  The third job is Gunicorn.  If something is not starting correctly, you can view the Supervisor log file located at ` /var/log/supervisord.log`.  
 
-Now that your production environment is setup you can [create your first capture].(https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-production-setup)
+Now that your production environment is setup you can [create your first capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-production-setup).
