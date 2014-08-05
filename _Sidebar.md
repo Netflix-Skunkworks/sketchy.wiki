@@ -5,6 +5,8 @@
   * [[Test Startup|Setup#test-startup]]
   * [[Production Startup|Setup#production-startup]]
 * [Creating Your First Capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture)
+  *[[Creating Captures in a Test Setup|Creating-Your-First-Capture#creating-captures-in-a-test-setup]]
+  *[[Creating Captures in a Prod Setup|Creating-Your-First-Capture#creating-captures-in-a-prod-setup]]
 * [Configuration](https://github.com/Netflix/Sketchy/wiki/Configuration)
   * [[Database Setup|Configuration#database-setup]]
   * [[Broker Configuration|Configuration#broker-configuration]]
