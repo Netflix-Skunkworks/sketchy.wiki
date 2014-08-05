@@ -91,7 +91,7 @@ source sketchenv/bin/activate
 
 *On Ubuntu*
 
-    redis-server /etc/redis/redis.conf
+    redis-server
 
 ###Start Celery###
 
