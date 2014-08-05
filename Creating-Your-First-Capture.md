@@ -7,23 +7,25 @@ In test, we haven't setup SSL or Nginx, so you will need to hit the application 
 
 ### Create a Sketch
 
-http://your_IP:your_port/eager?url=http://google.com&type=sketch
+`http://your_IP:your_port/eager?url=http://google.com&type=sketch`
 
 PhantomJS is called to retrieve a screenshot of google.com.  
 
 ### Create a Scrape
 
-http://your_IP:your_port/eager?url=http://google.com&type=scrape
+`http://your_IP:your_port/eager?url=http://google.com&type=scrape`
 
 PhantomJS is called to retrieve a scrape of google.com, which contains all text from the site with html tags and javascript code removed.  
 
 ### Create a HTML
 
-http://your_IP:your_port/eager?url=http://google.com&type=html
+`http://your_IP:your_port/eager?url=http://google.com&type=html`
 
 PhantomJS is called to retrieve the rendered html file from the url provided.  
 
 ## Creating Captures in a Production Setup
+Assuming you have setup SSL and Nginx, you can use the following to test out creating captures in Production.
+
 ### Create a Sketch
 
 [https://127.0.0.1/eager?url=http://google.com&type=sketch](https://127.0.0.1/eager?url=http://google.com&type=sketch)
