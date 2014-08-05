@@ -100,7 +100,7 @@ source sketchenv/bin/activate
 
 ###Run the Flask Application###
 
-    python manage.py runserver --host 127.0.0.1 --port 8008
+    python manage.py runserver --host 0.0.0.0 --port 8008
 
 #Production Setup#
 After you have completed either the scripted setup or manual setup, you can configure Sketchy for a more production environment.
