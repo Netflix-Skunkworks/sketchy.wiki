@@ -102,7 +102,7 @@ source sketchenv/bin/activate
 
     python manage.py runserver --host 0.0.0.0 --port 8008
 
-Now that Sketchy is running, give it a try by (creating your first capture)[https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-test-setup]
+Now that Sketchy is running, give it a try by [creating your first capture].(https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-test-setup)
 #Production Setup#
 After you have completed either the scripted setup or manual setup, you can configure Sketchy for a more production environment.
 
