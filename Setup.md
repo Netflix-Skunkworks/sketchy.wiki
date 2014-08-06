@@ -79,7 +79,7 @@ If you are just testing out Sketchy, use the following to startup the environmen
 ###Source Virtual Environment###
 
 ```
-cd sketchy/
+cd Sketchy/
 source sketchenv/bin/activate
 ```
 
@@ -95,7 +95,7 @@ source sketchenv/bin/activate
 
 ###Start Celery###
 
-    cd /your/directory/sketchy
+    cd /your/directory/Sketchy
     celery -A sketchy.celery worker
 
 ###Run the Flask Application###
@@ -144,7 +144,7 @@ sudo touch /var/log/nginx/error.log
 You will need to modify the following directive to the path where you have pulled sketchy in the example sketchy.conf file below:
 
 
-`root /apps/sketchy;`
+`root /apps/Sketchy;`
 
 Next you can save the config file below to:
 
@@ -157,7 +157,7 @@ Next you can save the config file below to:
         access_log  /var/log/nginx/access.log;
         error_log   /var/log/nginx/error.log;
 
-        root /apps/sketchy;
+        root /apps/Sketchy;
 
         location / {
             proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
@@ -203,7 +203,7 @@ user=sbehrens
 
 You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
 
-    cd /path/to/sketchy/supervisor
+    cd /path/to/Sketchy/supervisor
     sudo -E supervisord -c supervisord.ini
 
 An example config is below:  
@@ -232,8 +232,8 @@ childlogdir = /tmp
 command=redis-server
 
 [program:celeryd]
-command=/usr/local/bin/celery worker -A sketchy.celery
-directory=/Users/sbehrens/dev/stash/sketchy
+command=celery worker -A sketchy.celery
+directory=/Users/sbehrens/dev/stash/Sketchy
 user=sbehrens
 autostart=true
 autorestart=true
@@ -241,8 +241,8 @@ startsecs=10
 stopwaitsecs=600
 
 [program:gunicorn]
-command=/usr/bin/python /usr/local/bin/gunicorn sketchy:app -b 0.0.0.0:8000
-directory=/Users/sbehrens/dev/stash/sketchy
+command=gunicorn sketchy:app -b 0.0.0.0:8000
+directory=/Users/sbehrens/dev/stash/Sketchy
 user=sbehrens
 autostart=true
 autorestart=true
