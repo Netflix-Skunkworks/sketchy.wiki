@@ -91,12 +91,12 @@ source sketchenv/bin/activate
 
 *On Ubuntu*
 
-    redis-server
+    redis-server &
 
 ###Start Celery###
 
     cd /your/directory/Sketchy
-    celery -A sketchy.celery worker
+    celery -A sketchy.celery worker &
 
 ###Run the Flask Application###
 
