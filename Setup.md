@@ -37,12 +37,19 @@ If you do not want to perform an automatic setup, you can use the following step
 
     brew update && brew install phantomjs
 
-*On Ubuntu*
+*On Ubuntu 64 bit*
 
     cd /usr/local/share
     wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.7-linux-x86_64.tar.bz2
     tar xjf phantomjs-1.9.7-linux-x86_64.tar.bz2
     sudo ln -s /usr/local/share/phantomjs-1.9.7-linux-x86_64/bin/phantomjs /usr/local/bin/phantomjs
+
+*On Ubuntu 32 bit*
+
+    cd /usr/local/share
+    wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.7-linux-i686.tar.bz2
+    tar xjf phantomjs-1.9.7-linux-i686.tar.bz2
+    sudo ln -s /usr/local/share/phantomjs-1.9.7-linux-i686/bin/phantomjs /usr/local/bin/phantomjs
 
 ###Install Redis###
 
@@ -52,7 +59,7 @@ If you do not want to perform an automatic setup, you can use the following step
 
 *On Ubuntu*
 
-    sudo apt-get install redis-server
+    sudo apt-get -y install redis-server
 
 ###Grab the Repo###
 
