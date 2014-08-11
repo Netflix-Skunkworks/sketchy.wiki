@@ -28,4 +28,5 @@
 * [Callback](https://github.com/Netflix/Sketchy/wiki/Callback)
 * [Eager Mode](https://github.com/Netflix/Sketchy/wiki/Eager-Mode)
 * [Test Coverage](https://github.com/Netflix/Sketchy/wiki/Test-Coverage)
+* [Contributing](https://github.com/Netflix/Sketchy/wiki/Contributing)
 * [Todo](https://github.com/Netflix/Sketchy/wiki/Todo)
