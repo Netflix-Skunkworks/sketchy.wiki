@@ -1,9 +1,11 @@
 Sketchy has partial test coverage.
 
-To run tests, you must install nose:
+To run tests, you must install the development requirements:
 
 ```python
-pip install nose
+cd Sketchy/
+source sketchenv/bin/activate
+pip install -r dev_requirements.txt
 ```
 
 Next navigate to the root of Sketchy and run the following command:
