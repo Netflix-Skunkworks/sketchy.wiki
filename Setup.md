@@ -18,7 +18,7 @@ First clone Sketchy:
 Run setup Script:
 
 ```
-cd Sketchy/
+cd sketchy/
 bash ubuntu_install.sh
 ```
 
@@ -63,7 +63,7 @@ If you do not want to perform an automatic setup, you can use the following step
 
 ###Grab the Repo###
 
-    git clone https://github.com/Netflix/Sketchy.git
+    git clone https://github.com/Netflix/sketchy.git
 
 ###Setup a Virtual Environment###
 
@@ -86,7 +86,7 @@ If you are just testing out Sketchy, use the following to startup the environmen
 ###Source Virtual Environment###
 
 ```
-cd Sketchy/
+cd sketchy/
 source sketchenv/bin/activate
 ```
 
@@ -210,7 +210,7 @@ user=sbehrens
 
 You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
 
-    cd /path/to/Sketchy/supervisor
+    cd /path/to/sketchy/supervisor
     sudo -E supervisord -c supervisord.ini
 
 An example config is below:  
@@ -240,7 +240,7 @@ command=redis-server
 
 [program:celeryd]
 command=celery worker -A sketchy.celery
-directory=/Users/sbehrens/dev/stash/Sketchy
+directory=/Users/sbehrens/dev/stash/sketchy
 user=sbehrens
 autostart=true
 autorestart=true
@@ -249,7 +249,7 @@ stopwaitsecs=600
 
 [program:gunicorn]
 command=gunicorn sketchy:app -b 0.0.0.0:8000
-directory=/Users/sbehrens/dev/stash/Sketchy
+directory=/Users/sbehrens/dev/stash/sketchy
 user=sbehrens
 autostart=true
 autorestart=true
