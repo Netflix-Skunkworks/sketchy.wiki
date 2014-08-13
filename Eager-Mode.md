@@ -3,4 +3,4 @@ Sketchy also supports an Eager mode, which blocks until the associated capture i
 
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
-| GET | http://[hostname]/eager?url=[url]&type=[sketch,scrape,html] | Retrieve either a sketch, scrape, or html depending on type specified |
+| GET | http://[hostname:port]/eager?url=[url]&type=[sketch,scrape,html] | Retrieve either a sketch, scrape, or html depending on type specified |
