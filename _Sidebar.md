@@ -7,6 +7,10 @@
 * [Creating Your First Capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture)
   * [[Creating Captures in a Test Setup|Creating-Your-First-Capture#creating-captures-in-a-test-setup]]
   * [[Creating Captures in a Production Setup|Creating-Your-First-Capture#creating-captures-in-a-production-setup]]
+* [Capture Types](https://github.com/Netflix/Sketchy/wiki/Capture-Types)
+  * [[Sketch|Capture-Types#sketch]]
+  * [[Scrape|Capture-Types#scrape]]
+  * [[HTML|Capture-Types#html]]
 * [Configuration](https://github.com/Netflix/Sketchy/wiki/Configuration)
   * [[Database Setup|Configuration#database-setup]]
   * [[Broker Configuration|Configuration#broker-configuration]]
@@ -14,10 +18,6 @@
   * [[S3 Configuration|Configuration#s3-configuration]]
   * [[Token Auth Setup|Configuration#token-auth-setup]]
 * [Manage Sketchy](https://github.com/Netflix/Sketchy/wiki/Manage-Sketchy)
-* [Capture Types](https://github.com/Netflix/Sketchy/wiki/Capture-Types)
-  * [[Sketch|Capture-Types#sketch]]
-  * [[Scrape|Capture-Types#scrape]]
-  * [[HTML|Capture-Types#html]]
 * [PhantomJS Capture Script](https://github.com/Netflix/Sketchy/wiki/PhantomJS-Capture-Script)
 * [Models](https://github.com/Netflix/Sketchy/wiki/Models)
   * [[Capture Model|Models#capture-model]]
