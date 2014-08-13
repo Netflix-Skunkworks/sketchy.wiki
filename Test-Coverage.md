@@ -3,7 +3,7 @@ Sketchy has partial test coverage.
 To run tests, you must install the development requirements:
 
 ```python
-cd Sketchy/
+cd sketchy/
 source sketchenv/bin/activate
 pip install -r dev_requirements.txt
 ```
