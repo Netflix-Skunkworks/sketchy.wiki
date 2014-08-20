@@ -260,4 +260,10 @@ redirect_stderr=true
 
 Supervisor will start three jobs and make sure they are running. The first job is Redis, which will act as the broker for Celery.  The second job is the Celery task management system.  The third job is Gunicorn.  If something is not starting correctly, you can view the Supervisor log file located at ` /var/log/supervisord.log`.  
 
+You can double check everything is working by visiting:
+
+`https://yoursite.com/api/v1.0/capture`
+
+If you receive a blank JSON object, you are set!
+
 Now that your production environment is setup you can [create your first capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-production-setup).
