@@ -13,7 +13,7 @@ The scripted setup is tailored for **Ubuntu** only.
 
 First clone Sketchy:
 
-`git clone git@github.com:Netflix/Sketchy.git`
+`git clone git@github.com:Netflix/sketchy.git`
 
 Run setup Script:
 
