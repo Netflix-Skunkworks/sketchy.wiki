@@ -105,9 +105,20 @@ source sketchenv/bin/activate
     cd /your/directory/sketchy
     celery -A sketchy.celery worker &
 
+###Change host:port ###
+Sketchy will set the capture object urls based on what is specified in the config-default.py directives.  
+
+You will need to set the following directives in `config-default.py` to match your environment:
+
+    # Set to your hostname of your server or IP address
+    HOST = 127.0.0.1:8000
+
+    # Set to true if you are serving Sketchy over SSL with Nginx
+    SSL = False
+
 ###Run the Flask Application###
 
-    python manage.py runserver --host 0.0.0.0 --port 8008
+    python manage.py runserver --host 0.0.0.0 --port 8000
 
 Now that Sketchy is running, give it a try by [creating your first capture](https://github.com/Netflix/Sketchy/wiki/Creating-Your-First-Capture#creating-captures-in-a-test-setup).
 #Production Setup#
@@ -188,6 +199,17 @@ Delete the default configuration:
 Restart nginx:
 
 `sudo service nginx restart`
+
+###Set host:port in config-default.py###
+You will need to set the following directives in `config-default.py` to match your environment:
+
+    # Set to your hostname of your server or IP address
+    HOST = 127.0.0.1:8000
+
+    # Set to true if you are serving Sketchy over SSL with Nginx
+    SSL = True
+
+The `config-default.py` file is located in `/path/to/sketchy/config-default.py`
 
 ## Production Startup 
 
