@@ -60,6 +60,11 @@ An example MySQL string for Amazon RDS may look like the following:
 ```python
     # Database setup
     SQLALCHEMY_DATABASE_URI = 'mysql://sketchydb:super_password@sketchy.blahblah.us-west-1.rds.amazonaws.com:3306/sketchy'
+'''
+
+If you change your database URI, you will need to recreate the DB tables by running:
+```bash
+python manage.py create_db
 ```
 
 ## Broker Configuration
