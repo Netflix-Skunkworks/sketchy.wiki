@@ -7,7 +7,7 @@ Sketchy uses:
 * pip
 * git
 
-##Scripted Setup##
+##Scripted Install##
 
 The scripted setup is tailored for **Ubuntu** only.
 
@@ -22,7 +22,7 @@ cd sketchy/
 bash ubuntu_install.sh
 ```
 
-##Manual Setup##
+##Manual Install##
 If you do not want to perform an automatic setup, you can use the following steps:
 
 ###Install Dependencies###
