@@ -151,7 +151,7 @@ sudo touch /var/log/nginx/error.log
 You will need to modify the following directive to the path where you have pulled sketchy in the example sketchy.conf file below:
 
 
-`root /apps/Sketchy;`
+`root /apps/sketchy;`
 
 Next you can save the config file below to:
 
