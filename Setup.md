@@ -102,7 +102,7 @@ source sketchenv/bin/activate
 
 ###Start Celery###
 
-    cd /your/directory/Sketchy
+    cd /your/directory/sketchy
     celery -A sketchy.celery worker &
 
 ###Run the Flask Application###
