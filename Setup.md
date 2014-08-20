@@ -210,6 +210,8 @@ user=sbehrens
 
 You can start supervisor and use the configuration file included with Sketchy (after modifying command paths and users):
 
+    cd /path/to/sketchy
+    source sketchenv/bin/activate
     cd /path/to/sketchy/supervisor
     sudo -E supervisord -c supervisord.ini
 
