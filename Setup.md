@@ -108,15 +108,18 @@ source sketchenv/bin/activate
 ###Change host:port ###
 Sketchy will set the capture object urls based on what is specified in the config-default.py directives.  
 
-You will need to set the following directives in `config-default.py` to match your environment:
+You can set the host:port in the environment variable 'host' or you will need to set the following directives in `config-default.py` to match your environment:
 
-    # Set hostname:port of your server or IP address if running in test setup
-    # If you are using Nginx with SSL, only specify IP or Hostname
-    HOST = 127.0.0.1:8000
+```python
+# Set hostname:port of your server or IP address if running in test setup (default is 127.0.0.1:8000)
+# If you are using Nginx with SSL, only specify IP or Hostname
+# Alternatively, you can export the 'host' variable on your system to set this as well
+HOST = os.getenv('host', '127.0.0.1:8000')
 
-    # Set to true if you are serving Sketchy over SSL with Nginx
-    SSL = False
-
+# Set to true if you are serving Sketchy over SSL with Nginx (default is False)
+# Alternatively, you can export the 'use_ssl' variable on your system as well
+SSL = os.getenv('use_ssl', False)
+```
 *Note*: In the test startup, you must specify the port.  In the production setup, Nginx will proxy to Gunicorn, so you only need to specify the IP or FQDN.
 
 ###Run the Flask Application###
@@ -204,15 +207,18 @@ Restart nginx:
 `sudo service nginx restart`
 
 ###Set host:port in config-default.py###
-You will need to set the following directives in `config-default.py` to match your environment:
+You will need to export the 'host' and 'use_ssl' environment variables or you will need to set the following directives in `config-default.py` to match your environment:
 
-    # Set hostname:port of your server or IP address if running in test setup
-    # If you are using Nginx with SSL, only specify IP or Hostname
-    HOST = 127.0.0.1
+```python
+# Set hostname:port of your server or IP address if running in test setup (default is 127.0.0.1:8000)
+# If you are using Nginx with SSL, only specify IP or Hostname
+# Alternatively, you can export the 'host' variable on your system to set this as well
+HOST = os.getenv('host', '127.0.0.1')
 
-    # Set to true if you are serving Sketchy over SSL with Nginx
-    SSL = True
-
+# Set to True if you are serving Sketchy over SSL with Nginx (default is False)
+# Alternatively, you can export the 'use_ssl' variable on your system as well
+SSL = os.getenv('use_ssl', False)
+```
 The `config-default.py` file is located in `/path/to/sketchy/config-default.py`
 
 ## Production Startup 
