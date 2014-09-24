@@ -29,3 +29,5 @@ If you are leveraging these callbacks for your application, you will want to pay
 `job_status`: This will inform you if the task was COMPLETED or FAILURE
 
 `capture_status`: This will inform you if captures were created successfully or it will contain an exception if the job failed.  
+
+`url_response_code`: This will contain the URL response code for the request.  If the URL was not found, the response code will be set to 0.  
