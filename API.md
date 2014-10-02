@@ -37,7 +37,7 @@ Content-Type: application/json
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/v1.0/capture | Retrieve a list of captures |
 | GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific capture | 
-| POST | http://[hostname]/api/capture | Create a new capture |
+| POST | http://[hostname]/api/v1.0/capture | Create a new capture |
 
 **Create a new capture only**
 
