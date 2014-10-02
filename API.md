@@ -5,11 +5,16 @@ Authentication can be setup to use token auth.  This is located in the `config-d
     REQUIRE_AUTH = False
     AUTH_TOKEN = 'your_token_here_and_what_not'
 
-If `REQUIRE_AUTH` is set to True, all requests to Sketchy will require the token specified.  You must send the token with the following header for each request:
+If `REQUIRE_AUTH` is set to True, all requests to Sketchy will require the token specified.  
+
+You can send the token with the following header for each request:
 
     Token: your_token_here_and_what_not
 
-Here is an example with Token auth:
+Or you can send the token as a GET parameter for each request:
+    GET /api/v1.0/capture?token=my_secret_is_here
+
+Here is an example with Token auth using the Token header:
 
     POST /api/v1.0/capture HTTP/1.1
     Host: 127.0.0.1:5000
@@ -23,7 +28,18 @@ Here is an example with Token auth:
     
     {"url": "https://google.com"}
 
-    
+Here is an example with Token auth using the token GET parameter:
+
+    GET /api/v1.0/capture?token=super_secret HTTP/1.1
+    Host: 127.0.0.1:5000
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+    Accept-Language: en-US,en;q=0.5
+    Accept-Encoding: gzip, deflate
+    Content-Type: application/json
+    Connection: keep-alive
+
+*Note*: To ensure the token is not logged in access.log, it is *strongly encouraged* to use the token header as opposed to the token GET parameter.  
+
 ###API Calls###
 To use the API, you must set your content-type to application/json.
 
