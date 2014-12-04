@@ -40,7 +40,7 @@ Here is an example with Token auth using the token GET parameter:
 
 *Note*: To ensure the token is not logged in access.log, it is *strongly encouraged* to use the token header as opposed to the token GET parameter.  
 
-###API Calls###
+###Capture API Calls###
 To use the API, you must set your content-type to application/json.
 
 ```
@@ -52,6 +52,7 @@ Content-Type: application/json
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/v1.0/capture | Retrieve a list of captures |
+| GET | http://[hostname]/api/v1.0/capture/last | Retrieve the last capture |
 | GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific capture | 
 | POST | http://[hostname]/api/v1.0/capture | Create a new capture |
 
@@ -145,3 +146,86 @@ Content-Type: application/json
         "url": "https://google.com", 
         "url_response_code": null
     }
+
+###Static API Calls###
+To use the API, you must send a multipart upload.  For the filename you are capturing the name of the field must be `name`.  The filename field must be set to a filename that ends in .html.  If you are using callback, the name of the callback field must be `callback`.  See examples below:
+
+**API Calls**
+
+| HTTP Method | URI | ACTION | 
+| ----------- | --- | ------ |
+| GET | http://[hostname]/api/v1.0/static | Retrieve a list of static captures |
+| GET | http://[hostname]/api/v1.0/capture/last | Retrieve the last static capture |
+| GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific static capture | 
+| POST | http://[hostname]/api/v1.0/capture | Create a new static capture |
+
+**Screenshot and scrape a provided HTML file**
+***POST Request***
+
+```
+...truncated
+Content-Type: multipart/form-data; boundary=---------------------------9051914041544843365972754266
+Content-Length: 420
+
+-----------------------------9051914041544843365972754266
+Content-Disposition: form-data; name="file"; filename="mytestsite.html"
+Content-Type: text/html
+
+<html>
+<h1>test HTML file for static capture</h1>
+</html>
+
+-----------------------------9051914041544843365972754266
+```
+
+***Post response***
+{
+    "capture_status": null, 
+    "created_at": "2014-12-04 09:54:23.904301", 
+    "filename": "0fa51431-c189-461c-9913-86ca265743be-mytestsite.html", 
+    "html_url": null, 
+    "id": 35, 
+    "job_status": "CREATED", 
+    "modified_at": "None", 
+    "retry": null, 
+    "scrape_url": null, 
+    "sketch_url": null
+}
+
+**Create static capture and specify a callback*
+
+***POST Request***
+...truncated
+Content-Type: multipart/form-data; boundary=---------------------------9051914041544843365972754266
+Content-Length: 420
+
+-----------------------------9051914041544843365972754266
+Content-Disposition: form-data; name="file"; filename="mytestsite.html"
+Content-Type: text/html
+
+<html>
+<h1>test HTML file for static capture</h1>
+</html>
+
+-----------------------------9051914041544843365972754266
+Content-Disposition: form-data; name="callback"; 
+
+http://www.netflix.com
+-----------------------------9051914041544843365972754266--
+
+***Post Response***
+```
+{
+    "callback": "http://www.netflix.com", 
+    "capture_status": null, 
+    "created_at": "2014-12-04 09:54:23.904301", 
+    "filename": "0fa51431-c189-461c-9913-86ca265743be-mytestsite.html", 
+    "html_url": null, 
+    "id": 35, 
+    "job_status": "CREATED", 
+    "modified_at": "None", 
+    "retry": null, 
+    "scrape_url": null, 
+    "sketch_url": null
+}
+```
