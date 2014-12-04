@@ -179,6 +179,8 @@ Content-Type: text/html
 ```
 
 ***Post response***
+
+```
 {
     "capture_status": null, 
     "created_at": "2014-12-04 09:54:23.904301", 
@@ -191,10 +193,13 @@ Content-Type: text/html
     "scrape_url": null, 
     "sketch_url": null
 }
+```
 
 **Create static capture and specify a callback*
 
 ***POST Request***
+
+```
 ...truncated
 Content-Type: multipart/form-data; boundary=---------------------------9051914041544843365972754266
 Content-Length: 420
@@ -212,8 +217,10 @@ Content-Disposition: form-data; name="callback";
 
 http://www.netflix.com
 -----------------------------9051914041544843365972754266--
+```
 
 ***Post Response***
+
 ```
 {
     "callback": "http://www.netflix.com", 
