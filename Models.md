@@ -111,3 +111,5 @@ The static model is identical to the Capture model with two changes.  `url` is r
 *string*
 
 The `filename` contains the name of the html file being uploaded to Sketchy.  The filename must end in the `html` or `htm` file extension to be accepted.  
+
+See [Capture Model](#capture-model) above for more details on the model attributes.  
