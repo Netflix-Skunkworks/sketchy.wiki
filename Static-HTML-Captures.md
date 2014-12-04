@@ -1,0 +1,1 @@
+Sketchy is capable of grabbing screenshots and text scrapes from a provided HTML file.  The HTML file is submitted in a multipart upload.  More information can be found in the Model and API sections of the documentation.  
