@@ -119,7 +119,7 @@ The header you need to send is `Token`.  More information can be found in [API A
 
 
 ## HTTP Request Settings
-These settings control how http requests are handled within Sketchy.  `SSL\_HOST\_VALIDATION` header is used to control if Sketchy should capture screenshots from web sites that have invalid SSL certificates.  `CAPTURE_ERRORS` can be used to screenshot webpages that return 4xx or 5xx error http status codes.  
+These settings control how http requests are handled within Sketchy.  `SSL_HOST_VALIDATION` header is used to control if Sketchy should capture screenshots from web sites that have invalid SSL certificates.  `CAPTURE_ERRORS` can be used to screenshot webpages that return 4xx or 5xx error http status codes.  
 
 ```python
 # Perform SSL host validation (set to False if you want to scrape/screenshot sketchy websites)
