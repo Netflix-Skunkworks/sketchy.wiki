@@ -116,7 +116,7 @@ Content-Type: application/json
         "url_response_code": null
     }
 
-**Create capture and specify a callback*
+**Create capture and specify a callback**
 
 ***POST Request***
 
@@ -195,7 +195,7 @@ Content-Type: text/html
 }
 ```
 
-**Create static capture and specify a callback*
+**Create static capture and specify a callback**
 
 ***POST Request***
 
