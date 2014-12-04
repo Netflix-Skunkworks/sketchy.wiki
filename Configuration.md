@@ -11,20 +11,25 @@ import os
 
 _basedir = os.path.abspath(os.path.dirname(__file__))
 
-# Turn on Flask debugging
 DEBUG = True
 
 # Database setup
-SQLALCHEMY_DATABASE_URI = 'mysql://sketchy:my_secret_password@sketchydb.blah12345.us-east-1.rds.amazonaws.com/sketchy'
+SQLALCHEMY_DATABASE_URI = 'sqlite:////tmp/sketchy-db.db'
 
-# Broker configuration information
-CELERY_BROKER_URL='redis://localhost:6379'
-CELERY_RESULT_BACKEND='redis://localhost:6379'
+# Set scheme and hostname:port of your server.
+# Alterntively, you can export the 'host' variable on your system to set the
+# host and port.
+# If you are using Nginx with SSL, change the scheme to https.
+BASE_URL = 'http://%s' % os.getenv('host', '127.0.0.1:8000')
+
+# Broker configuration information, currently only supporting Redis
+CELERY_BROKER_URL = 'redis://localhost:6379'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379'
 
 # Local Screenshot storage
 LOCAL_STORAGE_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'files')
 
-# Maximum number of Celery task retries on failure
+# Maximum number of Celery Job retries on failure
 MAX_RETRIES = 1
 
 # Seconds to sleep before retrying the task
@@ -33,19 +38,24 @@ COOLDOWN = 5
 # Path to Phanotom JS
 PHANTOMJS = '/usr/local/bin/phantomjs'
 
-# S3 Specific configuration
+# S3 Specific configurations
 # This will store your sketches, scrapes, and html in an S3 bucket
-USE_S3 = False
-S3_BUCKET_PREFIX = 'mybucket.s3.somewhere.test'
+USE_S3 = True
+S3_BUCKET_PREFIX = 'netflix.s3.genpop.test'
 S3_LINK_EXPIRATION = 6000000
 
 # Token Auth Setup
 REQUIRE_AUTH = False
-AUTH_TOKEN = 'bah_this-is-Secret!!23'
+AUTH_TOKEN = os.getenv('auth_token', 'test')
 
 # Log file configuration (currently only logs errors)
 SKETCHY_LOG_FILE = "sketchy.log"
-CELERY_LOG_FILE = "celery.log"
+
+# Perform SSL host validation (set to False if you want to scrape/screenshot sketchy websites)
+SSL_HOST_VALIDATION = False
+
+# Enable this option to screenshot webpages that generate 4xx or 5xx HTTP error codes
+CAPTURE_ERRORS = True
 ```
 
 ## Database Setup
