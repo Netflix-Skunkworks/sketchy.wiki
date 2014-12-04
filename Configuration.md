@@ -116,3 +116,14 @@ AUTH_TOKEN = 'your_token_here_and_what_not'
 ```
 
 The header you need to send is `Token`.  More information can be found in [API Authentication](https://github.com/netflix/sketchy/wiki/API#api-authentication)
+
+
+## HTTP Request Settings
+These settings control how http requests are handled within Sketchy.  `SSL\_HOST\_VALIDATION` header is used to control if Sketchy should capture screenshots from web sites that have invalid SSL certificates.  `CAPTURE_ERRORS` can be used to screenshot webpages that return 4xx or 5xx error http status codes.  
+
+```python
+# Perform SSL host validation (set to False if you want to scrape/screenshot sketchy websites)
+SSL_HOST_VALIDATION = False
+# Enable this option to screenshot webpages that generate 4xx or 5xx HTTP error codes
+CAPTURE_ERRORS = True
+```
