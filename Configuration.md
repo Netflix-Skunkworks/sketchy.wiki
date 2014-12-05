@@ -59,10 +59,10 @@ CAPTURE_ERRORS = True
 ```
 
 ## Database Setup
-Celery uses SQLAlchmey for object relational mapping.  The Database URI is set in the following directive in `config-default.py`:
+Celery uses SQLAlchmey for object relational mapping.  The Database URI can be set as an environmental variable.  The Database URI is set in the following directive in `config-default.py`:
 ```python
     # Database setup
-    SQLALCHEMY_DATABASE_URI = 'sqlite:////tmp/sketchy.db'
+    SQLALCHEMY_DATABASE_URI = os.getenv('sketchy_db', 'sqlite:////tmp/sketchy-db.db')
 ```
 The `config-default.py` file is currently set to use SQLite as the DBMS.  I suggest you use a more robust database management system, such as MySQL.  
 
@@ -96,10 +96,10 @@ MAX_RETRIES = 1
 COOLDOWN = 5
 ```
 ## S3 Configuration
-S3 can be configured to store captures.  You simply need to specify a bucket as well as a link expiration for the links that are generated.  The following is an example configuration for S3:
+S3 can be configured to store captures.  You simply need to specify a bucket as well as a link expiration for the links that are generated.  These can be optionally set as environmental variables.  The following is an example configuration for S3:
 ```python
-USE_S3 = True
-S3_BUCKET_PREFIX = 'foobar.stuff.test'
+USE_S3 = os.getenv('use_s3', 'True')
+S3_BUCKET_PREFIX = os.getenv('bucket_prefix', 'my_buket.aws.test')
 S3_LINK_EXPIRATION = 6000000
 ```
 
