@@ -40,9 +40,10 @@ PHANTOMJS = '/usr/local/bin/phantomjs'
 
 # S3 Specific configurations
 # This will store your sketches, scrapes, and html in an S3 bucket
-USE_S3 = True
-S3_BUCKET_PREFIX = 'netflix.s3.genpop.test'
+USE_S3 = os.getenv('use_s3', 'False').lower() == 'true'
+S3_BUCKET_PREFIX = os.getenv('bucket_prefix', '')
 S3_LINK_EXPIRATION = 6000000
+S3_BUCKET_REGION_NAME = os.getenv('bucket_region_name', 'us-east-1')
 
 # Token Auth Setup
 REQUIRE_AUTH = False
@@ -96,11 +97,12 @@ MAX_RETRIES = 1
 COOLDOWN = 5
 ```
 ## S3 Configuration
-S3 can be configured to store captures.  You simply need to specify a bucket as well as a link expiration for the links that are generated.  These can be optionally set as environmental variables.  The following is an example configuration for S3:
+S3 can be configured to store captures.  You simply need to specify a bucket, the region your S3 storage is setup in, as well as a link expiration for the links that are generated.  These can be optionally set as environmental variables.  The following is an example configuration for S3:
 ```python
-USE_S3 = os.getenv('use_s3', 'True')
-S3_BUCKET_PREFIX = os.getenv('bucket_prefix', 'my_buket.aws.test')
+USE_S3 = os.getenv('use_s3', 'True').lower() == 'true'
+S3_BUCKET_PREFIX = os.getenv('bucket_prefix', 'mytestbucket.foobar.net')
 S3_LINK_EXPIRATION = 6000000
+S3_BUCKET_REGION_NAME = os.getenv('bucket_region_name', 'us-east-1')
 ```
 
 Note: Celery needs to have AWS session keys exported for this to work.  This should automatically be setup if deploying on an AWS instance.  
