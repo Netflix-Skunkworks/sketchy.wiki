@@ -29,7 +29,7 @@ If you do not want to perform an automatic setup, you can use the following step
 
 *On Ubuntu*
 
-    sudo apt-get install libmysqlclient-dev libxslt-dev libxml2-dev
+    sudo apt-get install libmysqlclient-dev libxslt-dev libxml2-dev mysql-client
 
 ###Install PhantomJS###
 
@@ -37,19 +37,19 @@ If you do not want to perform an automatic setup, you can use the following step
 
     brew update && brew install phantomjs
 
+###Install MySQL Client###
+
+*On OSX with Brew*
+
+    brew update && brew install mysql
+
 *On Ubuntu 64 bit*
 
-    cd /usr/local/share
-    wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.7-linux-x86_64.tar.bz2
-    tar xjf phantomjs-1.9.7-linux-x86_64.tar.bz2
-    sudo ln -s /usr/local/share/phantomjs-1.9.7-linux-x86_64/bin/phantomjs /usr/local/bin/phantomjs
+    sudo apt-get install mysql-client
 
 *On Ubuntu 32 bit*
 
-    cd /usr/local/share
-    wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.7-linux-i686.tar.bz2
-    tar xjf phantomjs-1.9.7-linux-i686.tar.bz2
-    sudo ln -s /usr/local/share/phantomjs-1.9.7-linux-i686/bin/phantomjs /usr/local/bin/phantomjs
+    sudo apt-get install mysql-client
 
 ###Install Redis###
 
