@@ -29,6 +29,9 @@ CELERY_RESULT_BACKEND = 'redis://localhost:6379'
 # Local Screenshot storage
 LOCAL_STORAGE_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'files')
 
+# Maximum time to wait for PhantomJS to generate a screenshot
+PHANTOMJS_TIMEOUT = 35
+
 # Maximum number of Celery Job retries on failure
 MAX_RETRIES = 1
 
