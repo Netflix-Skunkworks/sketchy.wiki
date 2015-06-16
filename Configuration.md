@@ -65,15 +65,15 @@ CAPTURE_ERRORS = True
 ## Database Setup
 Celery uses SQLAlchmey for object relational mapping.  The Database URI can be set as an environmental variable.  The Database URI is set in the following directive in `config-default.py`:
 ```python
-    # Database setup
-    SQLALCHEMY_DATABASE_URI = os.getenv('sketchy_db', 'sqlite:////tmp/sketchy-db.db')
+# Database setup
+SQLALCHEMY_DATABASE_URI = os.getenv('sketchy_db', 'sqlite:////tmp/sketchy-db.db')
 ```
 The `config-default.py` file is currently set to use SQLite as the DBMS.  I suggest you use a more robust database management system, such as MySQL.  
 
 An example MySQL string for Amazon RDS may look like the following:
 ```python
-    # Database setup
-    SQLALCHEMY_DATABASE_URI = 'mysql://sketchydb:super_password@sketchy.blahblah.us-west-1.rds.amazonaws.com:3306/sketchy'
+# Database setup
+SQLALCHEMY_DATABASE_URI = 'mysql://sketchydb:super_password@sketchy.blahblah.us-west-1.rds.amazonaws.com:3306/sketchy'
 ```
 
 If you change your database URI, you will need to recreate the DB tables by running:
@@ -90,6 +90,13 @@ CELERY_BROKER_URL='redis://localhost:6379'
 CELERY_RESULT_BACKEND='redis://localhost:6379'
 ```
 Alternatively, you can use another broker such as ActiveMQ.  
+
+## PhantomJS Configuration
+You can configure the maximum time to wait for PhantomJS to generate a screenshot using the `PHANTOMJS_TIMEOUT` setting.  An example configuration option for PhantomJS are below:
+```python
+# Maximum time to wait for PhantomJS to generate a screenshot
+PHANTOMJS_TIMEOUT = 35
+```
 
 ## Celery Configuration
 You can configure the number of retries Celery will execute when a task fails using the `MAX_RETRIES` settings.  You can also specify how long to wait between retries with the `COOLDOWN` setting.  Some example configuration options for Celery are below:
