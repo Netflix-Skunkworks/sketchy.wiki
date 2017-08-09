@@ -1,11 +1,11 @@
-##API Authentication##
+## API Authentication ##
 Authentication can be setup to use token auth.  This is located in the `config-default.py` file:
-    
+
     # Token Auth Setup
     REQUIRE_AUTH = False
     AUTH_TOKEN = 'your_token_here_and_what_not'
 
-If `REQUIRE_AUTH` is set to True, all requests to Sketchy will require the token specified.  
+If `REQUIRE_AUTH` is set to True, all requests to Sketchy will require the token specified.
 
 You can send the token with the following header for each request:
 
@@ -25,7 +25,7 @@ Here is an example with Token auth using the Token header:
     Token: this_is_my_super_secret_token
     Connection: keep-alive
     Content-Length: 32
-    
+
     {"url": "https://google.com"}
 
 Here is an example with Token auth using the token GET parameter:
@@ -38,9 +38,9 @@ Here is an example with Token auth using the token GET parameter:
     Content-Type: application/json
     Connection: keep-alive
 
-*Note*: To ensure the token is not logged in access.log, it is *strongly encouraged* to use the token header as opposed to the token GET parameter.  
+*Note*: To ensure the token is not logged in access.log, it is *strongly encouraged* to use the token header as opposed to the token GET parameter.
 
-###Capture API Calls###
+### Capture API Calls ###
 To use the API, you must set your content-type to application/json.
 
 ```
@@ -49,11 +49,11 @@ Content-Type: application/json
 
 **API Calls**
 
-| HTTP Method | URI | ACTION | 
+| HTTP Method | URI | ACTION |
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/v1.0/capture | Retrieve a list of captures |
 | GET | http://[hostname]/api/v1.0/capture/last | Retrieve the last capture |
-| GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific capture | 
+| GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific capture |
 | POST | http://[hostname]/api/v1.0/capture | Create a new capture |
 
 **Create a new capture only**
@@ -73,15 +73,15 @@ Content-Type: application/json
     Date: Wed, 14 May 2014 16:03:33 GMT
 
     {
-        "job_status": "CREATED", 
+        "job_status": "CREATED",
         "capture_status": null,
-        "created_at": "2014-05-14 09:03:33.497800", 
-        "html_url": null, 
-        "id": 1, 
-        "modified_at": "None", 
-        "scrape_url": null, 
-        "sketch_url": null, 
-        "url": "https://google.com", 
+        "created_at": "2014-05-14 09:03:33.497800",
+        "html_url": null,
+        "id": 1,
+        "modified_at": "None",
+        "scrape_url": null,
+        "sketch_url": null,
+        "url": "https://google.com",
         "url_response_code": null
     }
 
@@ -104,15 +104,15 @@ Content-Type: application/json
     Date: Wed, 14 May 2014 16:03:33 GMT
 
     {
-        "job_status": "CREATED", 
+        "job_status": "CREATED",
         "capture_status": null,
-        "created_at": "2014-05-14 09:03:33.497800", 
-        "html_url": null, 
-        "id": 1, 
-        "modified_at": "None", 
-        "scrape_url": null, 
-        "sketch_url": null, 
-        "url": "https://google.com", 
+        "created_at": "2014-05-14 09:03:33.497800",
+        "html_url": null,
+        "id": 1,
+        "modified_at": "None",
+        "scrape_url": null,
+        "sketch_url": null,
+        "url": "https://google.com",
         "url_response_code": null
     }
 
@@ -134,16 +134,16 @@ Content-Type: application/json
     Date: Wed, 14 May 2014 16:03:33 GMT
 
     {
-        "job_status": "CREATED", 
+        "job_status": "CREATED",
         "callback": "https://scumblr.mysite.com/callback",
         "capture_status": null,
-        "created_at": "2014-05-14 09:03:33.497800", 
-        "html_url": null, 
-        "id": 1, 
-        "modified_at": "None", 
-        "scrape_url": null, 
-        "sketch_url": null, 
-        "url": "https://google.com", 
+        "created_at": "2014-05-14 09:03:33.497800",
+        "html_url": null,
+        "id": 1,
+        "modified_at": "None",
+        "scrape_url": null,
+        "sketch_url": null,
+        "url": "https://google.com",
         "url_response_code": null
     }
 
@@ -152,11 +152,11 @@ To use the API, you must send a multipart upload.  For the filename you are capt
 
 **API Calls**
 
-| HTTP Method | URI | ACTION | 
+| HTTP Method | URI | ACTION |
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/v1.0/static | Retrieve a list of static captures |
 | GET | http://[hostname]/api/v1.0/capture/last | Retrieve the last static capture |
-| GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific static capture | 
+| GET | http://[hostname]/api/v1.0/capture/[id] | Retrieve a specific static capture |
 | POST | http://[hostname]/api/v1.0/capture | Create a new static capture |
 
 **Screenshot and scrape a provided HTML file**
@@ -182,15 +182,15 @@ Content-Type: text/html
 
 ```
 {
-    "capture_status": null, 
-    "created_at": "2014-12-04 09:54:23.904301", 
-    "filename": "0fa51431-c189-461c-9913-86ca265743be-mytestsite.html", 
-    "html_url": null, 
-    "id": 35, 
-    "job_status": "CREATED", 
-    "modified_at": "None", 
-    "retry": null, 
-    "scrape_url": null, 
+    "capture_status": null,
+    "created_at": "2014-12-04 09:54:23.904301",
+    "filename": "0fa51431-c189-461c-9913-86ca265743be-mytestsite.html",
+    "html_url": null,
+    "id": 35,
+    "job_status": "CREATED",
+    "modified_at": "None",
+    "retry": null,
+    "scrape_url": null,
     "sketch_url": null
 }
 ```
@@ -213,7 +213,7 @@ Content-Type: text/html
 </html>
 
 -----------------------------9051914041544843365972754266
-Content-Disposition: form-data; name="callback"; 
+Content-Disposition: form-data; name="callback";
 
 http://www.netflix.com
 -----------------------------9051914041544843365972754266--
@@ -223,16 +223,16 @@ http://www.netflix.com
 
 ```
 {
-    "callback": "http://www.netflix.com", 
-    "capture_status": null, 
-    "created_at": "2014-12-04 09:54:23.904301", 
-    "filename": "0fa51431-c189-461c-9913-86ca265743be-mytestsite.html", 
-    "html_url": null, 
-    "id": 35, 
-    "job_status": "CREATED", 
-    "modified_at": "None", 
-    "retry": null, 
-    "scrape_url": null, 
+    "callback": "http://www.netflix.com",
+    "capture_status": null,
+    "created_at": "2014-12-04 09:54:23.904301",
+    "filename": "0fa51431-c189-461c-9913-86ca265743be-mytestsite.html",
+    "html_url": null,
+    "id": 35,
+    "job_status": "CREATED",
+    "modified_at": "None",
+    "retry": null,
+    "scrape_url": null,
     "sketch_url": null
 }
 ```
